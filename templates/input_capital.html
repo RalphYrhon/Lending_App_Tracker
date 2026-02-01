@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-money-bill-wave me-2"></i>Input Capital Details</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <!-- Name Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label"><i class="fas fa-user me-1"></i>First Name</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" required placeholder="Enter first name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label"><i class="fas fa-user me-1"></i>Last Name</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" required placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <!-- Capital and Date Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="capital" class="form-label"><i class="fas fa-dollar-sign me-1"></i>Capital (₱)</label>
+                            <input type="number" step="0.01" class="form-control" id="capital" name="capital" required placeholder="e.g., 50000.00">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="capital_date" class="form-label"><i class="fas fa-calendar me-1"></i>Capital Date</label>
+                            <input type="date" class="form-control" id="capital_date" name="capital_date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100"><i class="fas fa-save me-2"></i>Submit Capital</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Input Loan Details</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <!-- Borrower Details Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label"><i class="fas fa-user me-1"></i>First Name</label>
+                            <input type="text" class="form-control" id="first_name" name="first_name" required placeholder="Enter first name">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label"><i class="fas fa-user me-1"></i>Last Name</label>
+                            <input type="text" class="form-control" id="last_name" name="last_name" required placeholder="Enter last name">
+                        </div>
+                    </div>
+                    <!-- Contact Details Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="contact_no" class="form-label"><i class="fas fa-phone me-1"></i>Contact No</label>
+                            <input type="text" class="form-control" id="contact_no" name="contact_no" required placeholder="e.g., +63 123 456 7890">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="email_add" class="form-label"><i class="fas fa-envelope me-1"></i>Email Address</label>
+                            <input type="email" class="form-control" id="email_add" name="email_add" placeholder="e.g., user@example.com">
+                        </div>
+                    </div>
+                    <!-- Loan Details Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="loan_amount" class="form-label"><i class="fas fa-dollar-sign me-1"></i>Principal Amount (₱)</label>
+                            <input type="number" step="0.01" class="form-control" id="loan_amount" name="loan_amount" required placeholder="e.g., 10000.00">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="interest_rate" class="form-label"><i class="fas fa-percent me-1"></i>Interest Rate (%)</label>
+                            <input type="number" step="0.01" class="form-control" id="interest_rate" name="interest_rate" required placeholder="e.g., 5.00">
+                        </div>
+                    </div>
+                    <!-- Date and Duration Row -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="loan_date" class="form-label"><i class="fas fa-calendar me-1"></i>Loan Date</label>
+                            <input type="date" class="form-control" id="loan_date" name="loan_date" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="loan_duration" class="form-label"><i class="fas fa-clock me-1"></i>Loan Duration (months)</label>
+                            <input type="number" step="0.01" class="form-control" id="loan_duration" name="loan_duration" required placeholder="e.g., 12.00">
+                        </div>
+                    </div>
+                    <!-- Payment Terms and Notes -->
+                    <div class="mb-3">
+                        <label for="payment_terms" class="form-label"><i class="fas fa-credit-card me-1"></i>Payment Terms</label>
+                        <select class="form-select" id="payment_terms" name="payment_terms" required>
+                            <option value="Monthly">Monthly</option>
+                            <option value="Every Cutoff">Every Cutoff</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="notes" class="form-label"><i class="fas fa-sticky-note me-1"></i>Notes</label>
+                        <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Optional notes"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100"><i class="fas fa-save me-2"></i>Submit Loan</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

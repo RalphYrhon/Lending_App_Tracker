@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ... (rest of the template) -->
+<div class="row mb-1">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-hand-holding-usd"></i> Total No. of Loans</h5>
+                <p class="card-text fs-4">{{ loans|length }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-piggy-bank"></i> Total Capital</h5>
+                <p class="card-text fs-4">₱{{ "{:,.2f}".format(total_capitals_sum) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white mb-3 {{ 'bg-success' if remaining_capital >= 0 else 'bg-danger' }}">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-balance-scale"></i> Total Loans</h5>
+                <p class="card-text fs-4">₱{{ "{:,.2f}".format(total_loans_sum) }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white mb-3 {{ 'bg-success' if remaining_capital >= 0 else 'bg-danger' }}">
+            <div class="card-body">
+                <h5 class="card-title"><i class="fas fa-balance-scale"></i> Remaining Capital</h5>
+                <p class="card-text fs-4">₱{{ "{:,.2f}".format(remaining_capital) }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="mb-3"><i class="fas fa-list"></i> Loan Summary</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th><i class="fas fa-user"></i> First Name</th>
+                <th><i class="fas fa-user"></i> Last Name</th>
+                <th><i class="fas fa-phone"></i> Contact No</th>
+                <th><i class="fas fa-envelope"></i> Email</th>
+                <th><i class="fas fa-dollar-sign"></i> Loan Amount</th>
+                <th><i class="fas fa-percent"></i> Interest Rate</th>
+                <th><i class="fas fa-calendar"></i> Loan Date</th>
+                <th><i class="fas fa-clock"></i> Duration</th>
+                <th><i class="fas fa-credit-card"></i> Payment Terms</th>
+                <th><i class="fas fa-chart-line"></i> Accrued Interest</th>
+                <th><i class="fas fa-money-check"></i> Installment</th>
+                <th><i class="fas fa-calculator"></i> Total Payable</th>
+                <th><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for loan in loans %}
+                <tr onclick="showLoanModal({{ loan.loan_id }}, '{{ loan.borrower.first_name }} {{ loan.borrower.last_name }}', '{{ loan.borrower.contact_no }}', '{{ loan.borrower.email_add }}', {{ loan.loan_amount }}, {{ loan.interest_rate }}, '{{ loan.loan_date }}', {{ loan.loan_duration }}, '{{ loan.payment_terms }}', {{ loan.accrued_interest }}, {{ loan.installment_amount }}, {{ loan.total_payable }}, '{{ loan.notes }}', {{ payments[loan.loan_id].total_paid|default(0) }}, {{ payments[loan.loan_id].months_paid|default(0) }}, {{ loan.total_payable - payments[loan.loan_id].total_paid|default(0) }})" style="cursor: pointer;">
+                    <!-- Existing columns -->
+                    <td>{{ loan.borrower.first_name }}</td>
+                    <td>{{ loan.borrower.last_name }}</td>
+                    <td>{{ loan.borrower.contact_no }}</td>
+                    <td>{{ loan.borrower.email_add }}</td>
+                    <td class="text-success fw-bold">₱{{ "{:,.2f}".format(loan.loan_amount) }}</td>
+                    <td>{{ "%.2f"|format(loan.interest_rate) }}%</td>
+                    <td>{{ loan.loan_date }}</td>
+                    <td>{{ "%.2f"|format(loan.loan_duration) }} mo</td>
+                    <td><span class="badge bg-info">{{ loan.payment_terms }}</span></td>
+                    <td class="text-warning">₱{{ "{:,.2f}".format(loan.accrued_interest) }}</td>
+                    <td class="text-primary">₱{{ "{:,.2f}".format(loan.installment_amount) }}</td>
+                    <td class="text-danger fw-bold">₱{{ "{:,.2f}".format(loan.total_payable) }}</td>    
+                    <td>
+                        <form method="POST" action="{{ url_for('delete_loan', loan_id=loan.loan_id) }}" onsubmit="return confirm('Are you sure you want to delete this loan?');">
+                            <button type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Export CSV Start -->
+
+<div class="mb-3 mt-1">
+    <a href="{{ url_for('export_loans_csv') }}" class="btn btn-success"><i class="fas fa-download me-2"></i>Export Loans to CSV</a>
+</div>
+<div class="table-responsive">
+    <!-- ... (existing table) -->
+</div>
+<!-- Export CSV End -->
+
+<h2 class="mb-3 mt-3"><i class="fas fa-coins"></i> Capital Summary</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th><i class="fas fa-user"></i> First Name</th>
+                <th><i class="fas fa-user"></i> Last Name</th>
+                <th><i class="fas fa-dollar-sign"></i> Capital</th>
+                <th><i class="fas fa-calendar"></i> Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for capital in capitals %}
+            <tr>
+                <td>{{ capital.first_name }}</td>
+                <td>{{ capital.last_name }}</td>
+                <td class="text-success fw-bold">₱{{ "{:,.2f}".format(capital.capital) }}</td>
+                <td>{{ capital.capital_date }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Loan Details Modal -->
+<div class="modal fade" id="loanModal" tabindex="-1" aria-labelledby="loanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loanModalLabel">Loan Details & Payment Summary</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h6>Loan Information</h6>
+                <p><strong>Borrower:</strong> <span id="modalBorrower"></span></p>
+                <p><strong>Contact:</strong> <span id="modalContact"></span></p>
+                <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+                <p><strong>Loan Amount:</strong> ₱<span id="modalAmount"></span></p>
+                <p><strong>Interest Rate:</strong> <span id="modalRate"></span>%</p>
+                <p><strong>Loan Date:</strong> <span id="modalDate"></span></p>
+                <p><strong>Duration:</strong> <span id="modalDuration"></span> months</p>
+                <p><strong>Payment Terms:</strong> <span id="modalTerms"></span></p>
+                <p><strong>Accrued Interest:</strong> ₱<span id="modalInterest"></span></p>
+                <p><strong>Installment Amount:</strong> ₱<span id="modalInstallment"></span></p>
+                <p><strong>Total Payable:</strong> ₱<span id="modalPayable"></span></p>
+                <p><strong>Notes:</strong> <span id="modalNotes"></span></p>
+                <hr>
+                <h6>Payment Summary</h6>
+                <p><strong>Payment Status:</strong> <span id="modalMonthsPaid"></span></p>
+                <p><strong>Total Paid:</strong> ₱<span id="modalTotalPaid"></span></p>
+                <p><strong>Remaining Due:</strong> ₱<span id="modalRemaining"></span></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function formatMoney(value) {
+    return Number(value).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+</script>
+
+
+<script>
+function showLoanModal(loanId, borrower, contact, email, amount, rate, date, duration, terms, interest, installment, payable, notes, totalPaid, monthsPaid, remaining) {
+    document.getElementById('modalBorrower').textContent = borrower;
+    document.getElementById('modalContact').textContent = contact;
+    document.getElementById('modalEmail').textContent = email;
+    document.getElementById('modalAmount').textContent = formatMoney(amount);
+    document.getElementById('modalRate').textContent = rate.toFixed(2) + '%';
+    document.getElementById('modalDate').textContent = date;
+    document.getElementById('modalDuration').textContent = duration;
+    document.getElementById('modalTerms').textContent = terms;
+    document.getElementById('modalInterest').textContent = formatMoney(interest);
+    document.getElementById('modalInstallment').textContent = formatMoney(installment);
+    document.getElementById('modalPayable').textContent = formatMoney(payable);
+    document.getElementById('modalNotes').textContent = notes || 'N/A';
+    let totalPeriods;
+        if (terms === 'Every Cutoff') {
+            totalPeriods = duration * 2;
+        } else if (terms === 'Monthly') {
+            totalPeriods = duration;
+        } 
+    document.getElementById('modalMonthsPaid').textContent = monthsPaid + '/' + totalPeriods ;
+    document.getElementById('modalTotalPaid').textContent = formatMoney(totalPaid);
+    document.getElementById('modalRemaining').textContent = formatMoney(remaining);
+
+    new bootstrap.Modal(document.getElementById('loanModal')).show();
+
+}
+</script>
+
+{% endblock %}

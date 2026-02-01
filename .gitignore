@@ -1,0 +1,14 @@
+# Ignore environment file
+.env
+
+# Python compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# VSCode settings (optional)
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db

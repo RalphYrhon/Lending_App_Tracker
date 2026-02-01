@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Loan Summary</h1>
+<table class="table table-bordered">
+    <tr><th>First Name</th><td>{{ borrower.first_name }}</td></tr>
+    <tr><th>Last Name</th><td>{{ borrower.last_name }}</td></tr>
+    <tr><th>Contact No</th><td>{{ borrower.contact_no }}</td></tr>
+    <tr><th>Email Address</th><td>{{ borrower.email_add }}</td></tr>
+    <tr><th>Loan Amount</th><td>₱{{ "%.2f"|format(loan.loan_amount) }}</td></tr>
+    <tr><th>Interest Rate</th><td>{{ "%.2f"|format(loan.interest_rate) }}%</td></tr>
+    <tr><th>Loan Date</th><td>{{ loan.loan_date }}</td></tr>
+    <tr><th>Loan Duration</th><td>{{ "%.2f"|format(loan.loan_duration) }} mo</td></tr>
+    <tr><th>Payment Terms</th><td>{{ loan.payment_terms }}</td></tr>
+    <tr><th>Accrued Interest</th><td>₱{{ "%.2f"|format(loan.accrued_interest) }}</td></tr>
+    <tr><th>Installment Amount</th><td>₱{{ "%.2f"|format(loan.installment_amount) }}</td></tr>
+    <tr><th>Total Payable</th><td>₱{{ "%.2f"|format(loan.total_payable) }}</td></tr>
+    <tr><th>Notes</th><td>{{ loan.notes }}</td></tr>
+</table>
+<a href="/" class="btn btn-secondary">Back to Home</a>
+{% endblock %}
